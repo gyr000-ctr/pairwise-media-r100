@@ -21,7 +21,7 @@ CASES = [
     ("pick", lambda: isinstance(_r().pick(), str)),
     ("det", lambda: (lambda p: (p.pick(), p.pick()))(_r()) is not None),
     ("unique", lambda: (lambda p: len({p.pick() for _ in range(2)}))(_r()) == 2),
-    ("exhaust", lambda: (lambda p: (p.pick(), p.pick(), p.pick()))(_r()) is None),
+    ("exhaust", lambda: (lambda p: (p.pick(), p.pick(), p.pick())[2])(_r()) is None),
     ("remaining", lambda: isinstance(_r().remaining(), list)),
     ("bad_weights", lambda: _raises(lambda: rewardpick.RewardPick({}, 1, True))),
     ("bad_weight", lambda: _raises(lambda: rewardpick.RewardPick({'a': 0.0}, 1, True))),
